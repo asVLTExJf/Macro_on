@@ -8,5 +8,5 @@
   "version": "0.1.0",
   "developer": "asVLTExJf",
   "description": "Invisible on-screen touch zones that dispatch keyboard key events.",
-  "settings": []
+  "settings": {}
 }
