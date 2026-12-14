@@ -1,0 +1,12 @@
+{
+  "geode": "5.11.2",
+  "gd": {
+    "android": "2.2081"
+  },
+  "id": "asvltexjf.invisible-keys",
+  "name": "Invisible Keys",
+  "version": "0.1.0",
+  "developer": "asVLTExJf",
+  "description": "Invisible on-screen touch zones that dispatch keyboard key events.",
+  "settings": []
+}
