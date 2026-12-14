@@ -5,8 +5,39 @@
   },
   "id": "asvltexjf.invisible-keys",
   "name": "Invisible Keys",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "developer": "asVLTExJf",
   "description": "Invisible on-screen touch zones that dispatch keyboard key events.",
-  "settings": {}
+  "settings": {
+    "zone-1-title": {
+      "type": "title",
+      "name": "Touch zone 1"
+    },
+    "zone-1-key": {
+      "type": "string",
+      "name": "Key for zone 1",
+      "default": "Q",
+      "one-of": ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "A", "S", "D", "F", "G", "H", "J", "K", "L", "Z", "X", "C", "V", "B", "N", "M"]
+    },
+    "zone-2-title": {
+      "type": "title",
+      "name": "Touch zone 2"
+    },
+    "zone-2-key": {
+      "type": "string",
+      "name": "Key for zone 2",
+      "default": "W",
+      "one-of": ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "A", "S", "D", "F", "G", "H", "J", "K", "L", "Z", "X", "C", "V", "B", "N", "M"]
+    },
+    "zone-3-title": {
+      "type": "title",
+      "name": "Touch zone 3"
+    },
+    "zone-3-key": {
+      "type": "string",
+      "name": "Key for zone 3",
+      "default": "E",
+      "one-of": ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "A", "S", "D", "F", "G", "H", "J", "K", "L", "Z", "X", "C", "V", "B", "N", "M"]
+    }
+  }
 }
