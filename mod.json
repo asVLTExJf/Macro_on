@@ -1,43 +1,29 @@
 {
   "geode": "5.11.2",
-  "gd": {
-    "android": "2.2081"
-  },
-  "id": "asvltexjf.invisible-keys",
-  "name": "Invisible Keys",
-  "version": "0.1.1",
+  "gd": { "android": "2.2081" },
+  "id": "asvltexjf.ai-decorator",
+  "name": "AI Decorator",
+  "version": "0.1.0",
   "developer": "asVLTExJf",
-  "description": "Invisible on-screen touch zones that dispatch keyboard key events.",
+  "description": "AI-assisted level decoration prototype for Geometry Dash 2.2081.",
   "settings": {
-    "zone-1-title": {
-      "type": "title",
-      "name": "Touch zone 1"
-    },
-    "zone-1-key": {
+    "api-url": {
       "type": "string",
-      "name": "Key for zone 1",
-      "default": "Q",
-      "one-of": ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "A", "S", "D", "F", "G", "H", "J", "K", "L", "Z", "X", "C", "V", "B", "N", "M"]
+      "name": "API URL",
+      "description": "OpenAI-compatible chat completions endpoint",
+      "default": "https://api.groq.com/openai/v1/chat/completions"
     },
-    "zone-2-title": {
-      "type": "title",
-      "name": "Touch zone 2"
-    },
-    "zone-2-key": {
+    "api-model": {
       "type": "string",
-      "name": "Key for zone 2",
-      "default": "W",
-      "one-of": ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "A", "S", "D", "F", "G", "H", "J", "K", "L", "Z", "X", "C", "V", "B", "N", "M"]
+      "name": "Model",
+      "description": "Model identifier supplied by your API provider",
+      "default": "llama-3.3-70b-versatile"
     },
-    "zone-3-title": {
-      "type": "title",
-      "name": "Touch zone 3"
-    },
-    "zone-3-key": {
+    "api-key": {
       "type": "string",
-      "name": "Key for zone 3",
-      "default": "E",
-      "one-of": ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "A", "S", "D", "F", "G", "H", "J", "K", "L", "Z", "X", "C", "V", "B", "N", "M"]
+      "name": "API key",
+      "description": "Stored in local Geode mod settings",
+      "default": ""
     }
   }
 }
