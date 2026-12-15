@@ -74,7 +74,8 @@ class DecoratorPopup final : public Popup {
 
     void onGenerate(CCObject*) {
         if (!m_editor) return status("Editor is no longer available.");
-        auto prompt=m_prompt->getString();
+        auto promptValue=m_prompt->getString();
+        std::string prompt(promptValue.c_str());
         if (prompt.empty()) return status("Enter a decoration description.");
         auto mod=Mod::get();
         auto url=mod->getSettingValue<std::string>("api-url");
@@ -125,14 +126,14 @@ class DecoratorPopup final : public Popup {
             std::string encoded;
             int count=0;
             for (auto const& item:arr.unwrap()) {
-                auto id=item["id"].asInt(); auto x=item["x"].asFloat(); auto y=item["y"].asFloat();
+                auto id=item["id"].asInt(); auto x=item["x"].as<double>(); auto y=item["y"].as<double>();
                 if (!id || !x || !y) continue;
                 int objectID=static_cast<int>(id.unwrap());
-                float px=x.unwrap(), py=y.unwrap();
+                float px=static_cast<float>(x.unwrap()), py=static_cast<float>(y.unwrap());
                 if (!palette.contains(objectID) || !std::isfinite(px) || !std::isfinite(py)) continue;
                 if (std::abs(px)>200000.f || std::abs(py)>20000.f) continue;
-                float rot=item["rotation"].asFloat().unwrapOr(0.f);
-                float scale=item["scale"].asFloat().unwrapOr(1.f);
+                float rot=static_cast<float>(item["rotation"].as<double>().unwrapOr(0.0));
+                float scale=static_cast<float>(item["scale"].as<double>().unwrapOr(1.0));
                 if (!std::isfinite(rot)) rot=0.f;
                 if (!std::isfinite(scale)) scale=1.f;
                 scale=std::clamp(scale,.25f,3.f);
