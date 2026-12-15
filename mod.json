@@ -1,29 +1,14 @@
 {
-  "geode": "5.11.2",
-  "gd": { "android": "2.2081" },
-  "id": "asvltexjf.ai-decorator",
-  "name": "AI Decorator",
-  "version": "0.1.0",
-  "developer": "asVLTExJf",
-  "description": "AI-assisted level decoration prototype for Geometry Dash 2.2081.",
-  "settings": {
-    "api-url": {
-      "type": "string",
-      "name": "API URL",
-      "description": "OpenAI-compatible chat completions endpoint",
-      "default": "https://api.groq.com/openai/v1/chat/completions"
-    },
-    "api-model": {
-      "type": "string",
-      "name": "Model",
-      "description": "Model identifier supplied by your API provider",
-      "default": "llama-3.3-70b-versatile"
-    },
-    "api-key": {
-      "type": "string",
-      "name": "API key",
-      "description": "Stored in local Geode mod settings",
-      "default": ""
-    }
+  "geode":"5.11.2",
+  "gd":{"android":"2.2081"},
+  "id":"asvltexjf.ai-decorator",
+  "name":"AI Decorator",
+  "version":"0.2.0",
+  "developer":"asVLTExJf",
+  "description":"Generate decorative layouts across an entire Geometry Dash level using an OpenAI-compatible API.",
+  "settings":{
+    "api-url":{"type":"string","name":"API URL","description":"OpenAI-compatible chat completions endpoint","default":"https://api.groq.com/openai/v1/chat/completions"},
+    "api-model":{"type":"string","name":"Model","description":"API model identifier","default":"openai/gpt-oss-120b"},
+    "api-key":{"type":"string","name":"API key","description":"Stored in local Geode mod settings. Never publish your key.","default":""}
   }
 }

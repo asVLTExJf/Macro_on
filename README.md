@@ -1,24 +1,26 @@
 # AI Decorator
 
-Geode mod project for Geometry Dash 2.2081 / Geode 5.11.2, targeting Android 64-bit.
+Geode mod for Geometry Dash 2.2081 Android, using Geode SDK 5.11.2.
 
-## Current prototype (0.1.0)
+## 0.2.0
+- Adds a prompt popup to the level editor.
+- Sends a bounded overview of objects sampled across the entire level to an OpenAI-compatible chat-completions API.
+- Defaults to Groq and `openai/gpt-oss-120b`.
+- Reuses only object IDs already marked as decoration in the level, preventing the model from inventing gameplay object IDs.
+- Validates the JSON response and limits insertion to 180 objects.
+- Inserts generated objects with Geometry Dash's editor string importer as an undoable action.
 
-- Adds an **AI Decorator** button to the level editor.
-- Adds settings for an OpenAI-compatible API URL, model name, and API key.
-- The API key is stored in Geode's local mod settings.
+## Setup
+1. Open Geode mod settings.
+2. API URL: `https://api.groq.com/openai/v1/chat/completions`
+3. Model: `openai/gpt-oss-120b`
+4. Paste your Groq API key into API Key. It is stored locally; do not share it.
+5. Open a level containing some existing decoration objects.
+6. Press AI Decorator, describe the desired style, then Generate.
 
-## Not implemented yet
+## Limitations
+- Large levels are sampled (up to about 450 object records) to keep API requests bounded.
+- The model can only reuse decoration IDs already present in the level.
+- This is an early Android-targeted implementation. A successful CI build and in-game test are still required before it is verified.
 
-This commit is an interface scaffold, **not a working AI decorator**. It does not send network requests, inspect the level, generate a decoration plan, or create objects. Those parts require the next implementation stages and in-game validation.
-
-Planned stages:
-1. Read the full level's object data and summarize its layout.
-2. Send a bounded prompt and object summary to the configured API.
-3. Validate the returned JSON against a strict decoration schema.
-4. Preview and apply decorative objects through the editor's object/undo systems.
-5. Add rollback and limits so gameplay objects are never modified.
-
-## Build
-
-GitHub Actions builds an Android64 Geode package using Geode SDK 5.11.2. Check the Actions tab for the build status and artifact.
+Pushing to main runs the Android64 Geode build workflow; download the package from the Actions artifact after a successful run.
