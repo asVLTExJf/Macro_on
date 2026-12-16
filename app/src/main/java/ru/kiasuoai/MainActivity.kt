@@ -181,13 +181,14 @@ private fun App() {
                     Tab.Assistant -> ChatScreen(chat, sending, chatError, { message ->
                         if (!sending && message.isNotBlank()) {
                             chat.add(ChatMessage(message, true)); chatError = ""; sending = true
+                            val history = chat.toList()
                             scope.launch {
                                 val result = withContext(Dispatchers.IO) {
                                     try {
                                         val p = prefs(context)
                                         val key = decryptSecret(p.getString("api_key_enc", "") ?: "")
                                         sendAiRequest(p.getString("api_endpoint", "https://openrouter.ai/api/v1/chat/completions") ?: "",
-                                            p.getString("ai_model", "openai/gpt-4o-mini") ?: "", key, chat.toList())
+                                            p.getString("ai_model", "openai/gpt-4o-mini") ?: "", key, history)
                                     } catch (e: Exception) { "Не удалось получить ответ: ${e.message ?: "проверь настройки и интернет"}" }
                                 }
                                 chat.add(ChatMessage(result, false)); sending = false
