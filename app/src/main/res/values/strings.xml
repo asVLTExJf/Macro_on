@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Астра</string>
+    <string name="accessibility_service_description">Астра выполняет команды пользователя в интерфейсе Android.</string>
+</resources>
