@@ -1,21 +1,21 @@
-# KIASUO AI
+# ASTRA AI — Android starter project
 
-Android app prototype for a personal school diary assistant.
+Это ранний MVP голосового помощника для Android.
 
-## Current status
+## Возможности
+- Распознавание русской речи через Android Speech Recognizer.
+- Подключение к OpenAI-compatible Chat Completions API.
+- Настраиваемые endpoint, модель и API key.
+- Запуск установленного приложения по названию.
+- Базовые действия Accessibility: нажатие по видимому тексту и ввод в активное поле.
 
-- Native Android app using Kotlin and Jetpack Compose.
-- Main screen plus Grades, Schedule, Homework and AI Assistant sections.
-- Explicit empty states: no school data is fabricated.
-- No credentials, cookies or session tokens are collected.
-- Live KИАСУО integration and AI provider are not connected yet.
+## Ограничения
+- Нет постоянно слушающего hotword: запуск распознавания выполняется кнопкой.
+- Автоматическая отправка сообщений не реализована.
+- Управление VPN в Happ не гарантируется и зависит от интерфейса Happ и подтверждений Android.
+- API key хранится в приватных настройках приложения; для публичного релиза нужен серверный посредник.
 
-## Build
+## Сборка
+Открой проект в Android Studio с JDK 17 и Android SDK 35. Выполни Gradle task :app:assembleDebug.
 
-GitHub Actions builds a debug APK on every push to `main` and on manual workflow dispatch.
-
-Open **Actions → Android APK → latest successful run → Artifacts** and download `KIASUO-AI-debug`.
-
-## Next integration step
-
-Investigate an officially supported KИАСУО integration or documented export/sign-in flow before implementing synchronization. Never ask users to paste Госуслуги passwords or session tokens into the app.
+Исходный проект подготовлен отдельно как starter MVP, это ещё не готовый APK.
