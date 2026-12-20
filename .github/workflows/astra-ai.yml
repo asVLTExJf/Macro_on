@@ -2,9 +2,13 @@ name: Build ASTRA AI
 on:
   push:
     paths:
-      - 'AstraAI/**'
+      - 'app/**'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
       - '.github/workflows/astra-ai.yml'
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,11 +21,13 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools platforms;android-35 build-tools;35.0.0
-      - uses: gradle/gradle-build-action@v3
+      - name: Build debug APK
+        uses: gradle/gradle-build-action@v3
         with:
           gradle-version: '8.9'
-          arguments: '-p AstraAI :app:assembleDebug'
+          arguments: 'assembleDebug --stacktrace'
       - uses: actions/upload-artifact@v4
         with:
           name: AstraAI-debug-apk
-          path: AstraAI/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
